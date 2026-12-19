@@ -1,0 +1,299 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurav Chhajer | Software Engineer</title>
+<meta name="description" content="Gaurav Chhajer is a software engineer who builds modern web applications, integrates REST APIs, and develops functional product prototypes.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='85'%20font-size='85'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e5ede8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b161a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gaurav Chhajer | Software Engineer">
+<meta property="og:description" content="Gaurav Chhajer is a software engineer who builds modern web applications, integrates REST APIs, and develops functional product prototypes.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gaurav Chhajer | Software Engineer">
+<meta name="twitter:description" content="Gaurav Chhajer is a software engineer who builds modern web applications, integrates REST APIs, and develops functional product prototypes.">
+<script>
+const root = document.documentElement;
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let preference;
+try { preference = localStorage.getItem('profile-theme'); } catch {}
+const manual = preference === 'dark' || preference === 'light';
+root.classList.toggle('dark', manual ? preference === 'dark' : systemTheme.matches);
+</script>
+<style>
+:root { color-scheme: light dark }
+:root.dark { color-scheme: dark }
+:root:not(.dark) { color-scheme: light }
+@media (prefers-reduced-motion: no-preference) {
+  body, main, .theme-toggle {
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+}
+* { box-sizing: border-box }
+body {
+  --paper: #fffefa; --ink: #172e2b; --muted: #526660; --line: #dbe3dd;
+  --sky: #ffdfac; --far: #ec9964; --mid: #b9583e; --near: #194743;
+  margin: 0; min-height: 100vh; min-height: 100svh; padding: 20px;
+  display: grid; place-items: center; background: #e5ede8; color: var(--ink);
+  font: 17px/1.5 "Segoe UI", Arial, sans-serif;
+}
+html.dark body {
+  --paper: #15272b; --ink: #f4f6ee; --muted: #b3c8c8; --line: #35494e;
+  --sky: #25355a; --far: #536b9a; --mid: #304977; --near: #102137;
+  background: #0b161a;
+}
+main {
+  width: min(100%, 440px); min-width: 0; position: relative;
+  background: var(--paper); overflow: hidden; border-radius: 24px;
+  box-shadow: 0 20px 55px #102e281a, 0 2px 5px #102e280a;
+}
+.landscape { display: block; width: 100%; background: var(--sky) }
+.theme-toggle {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px;
+  display: grid; place-items: center; border: none; border-radius: 50%;
+  color: var(--ink); background: var(--paper); cursor: pointer;
+}
+.theme-toggle:hover { transform: scale(1.06) }
+.theme-toggle:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px }
+.dark .theme-toggle .day, html:not(.dark) .theme-toggle .night { display: none }
+.dark .sun, html:not(.dark) .moon { transform: translateY(84px) }
+.dark .birds, html:not(.dark) .stars { opacity: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .landscape.animate { transition: background-color 500ms ease }
+  .landscape.animate > path:not(.birds) { transition: fill 500ms ease }
+  .animate .birds, .animate .stars { transition: opacity 500ms ease }
+  .animate .sun, .animate .moon { transition: transform 250ms ease-in-out }
+  /* Let the setting body clear the ridge before the other rises. */
+  .dark .animate .moon, html:not(.dark) .animate .sun { transition-delay: 250ms }
+}
+section { padding: 0 clamp(20px, 6vw, 36px) 34px }
+.avatar {
+  display: grid; place-items: center; position: relative;
+  width: 92px; aspect-ratio: 1; margin: -46px 0 14px;
+  background: #ffbc86; color: #30251e; border: 5px solid var(--paper);
+  border-radius: 50%; font: bold 30px Georgia, serif; letter-spacing: -2px;
+}
+h1 { margin: 0; font-size: clamp(28px, 8vw, 40px); line-height: 1.2; letter-spacing: -.045em }
+.role, .bio { margin: 4px 0 14px; color: var(--muted) }
+.bio { margin-bottom: 22px; color: var(--ink); font-size: 16px }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px }
+nav a, .copy-email {
+  flex: 1 0 5rem; display: grid; place-items: center; min-height: 44px;
+  border-radius: 9px; background: var(--ink); color: var(--paper);
+  font-size: 15px; font-weight: 600; text-decoration: none;
+}
+.copy-email { border: 0; padding: 0; font-family: inherit; cursor: pointer }
+nav :is(a, .copy-email):hover { text-decoration: underline; text-underline-offset: 3px }
+nav :is(a, .copy-email):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+@media (max-width: 430px) {
+  nav a, .copy-email { flex-basis: calc(50% - 4px) }
+}
+.toast {
+  position: fixed; bottom: 16px; left: 50%;
+  padding: 8px 16px; opacity: 0; transform: translate(-50%, 10px);
+  width: max-content; max-width: 90vw; pointer-events: none;
+  background: var(--ink); color: var(--paper); font-size: 14px;
+  border-radius: 9px; box-shadow: 0 4px 16px #0002;
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0) }
+@media (prefers-reduced-motion: no-preference) {
+  .toast { transition: opacity 180ms ease, transform 180ms ease }
+}
+h2 { border-top: 1px solid var(--line); padding-top: 22px; margin: 0; color: var(--muted);
+     font-size: 12px; text-transform: uppercase; letter-spacing: .12em }
+ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 14px 0 0 }
+.skill {
+  display: flex; align-items: center; gap: 10px; min-height: 44px;
+  border: 1px solid var(--muted); padding: 6px 13px; border-radius: 9px;
+  font: inherit; font-size: 15px; font-weight: 600; text-align: left;
+  color: var(--ink); background: transparent; cursor: pointer;
+}
+.skill::after {
+  content: ""; width: 6px; height: 6px; flex: none;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.skill:hover, .skill[aria-expanded="true"] { background: var(--line) }
+.skill[aria-expanded="true"]::after { transform: rotate(225deg) }
+.skill:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+#skill-details { height: 0; opacity: 0; overflow: hidden; font-size: 15px }
+#skill-details[aria-hidden="false"] { opacity: 1 }
+.skill-content { padding-top: 16px }
+@media (prefers-reduced-motion: no-preference) {
+  #skill-details { transition: height 260ms ease, opacity 200ms ease }
+  .bar-fill { animation: fill-meter 520ms ease-out }
+}
+@keyframes fill-meter { from { transform: scaleX(0) } }
+.skill-description { margin: 0 0 10px; color: var(--muted) }
+.rating { display: flex; justify-content: space-between; font-weight: 600 }
+.bar { margin-top: 6px; background: var(--line); border-radius: 6px; overflow: hidden }
+.bar-fill { height: 8px; background: var(--ink); transform-origin: left }
+</style>
+</head>
+<body>
+<main>
+  <svg class="landscape" viewBox="0 0 440 174" aria-hidden="true">
+    <defs>
+      <mask id="crescent">
+        <circle cx="294" cy="77" r="40" fill="white"/>
+        <circle cx="279" cy="64" r="35" fill="black"/>
+      </mask>
+    </defs>
+    <circle class="sun" cx="294" cy="77" r="40" fill="#fff8d9"/>
+    <circle class="moon" cx="294" cy="77" r="40" fill="#fff8d9" mask="url(#crescent)"/>
+    <g class="stars" fill="white">
+      <circle cx="62" cy="34" r="2"/><circle cx="148" cy="62" r="1.5"/>
+      <circle cx="204" cy="22" r="2"/><circle cx="353" cy="44" r="1.5"/>
+    </g>
+    <path fill="var(--far)" d="M0 81L50 54 88 79 105 73 189 117 244 85 270 99 354 62 440 96V174H0Z"/>
+    <path fill="var(--mid)" d="M0 119L92 93 151 111 217 134 302 105 341 101 440 68V174H0Z"/>
+    <path fill="var(--near)" d="M0 88Q60 100 105 124T240 153Q285 151 335 126T440 100V174H0Z"/>
+    <path class="birds" d="M134 42q6 -1 10 5q3 -7 10 -8 M169 56q5 0 8 4q3 -5 8 -6" fill="none" stroke="#48372d" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path class="day" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+      <g class="night"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+  <section>
+    <div class="avatar" aria-hidden="true">GC</div>
+    <h1>Gaurav Chhajer</h1>
+    <p class="role">Software Engineer</p>
+    <p class="bio">I build modern web applications and integrate REST APIs to connect the tools people use. I solve complex technical problems by building functional prototypes and testing ideas early.</p>
+    <h2>Technical skills</h2>
+    <ul>
+      <!-- Sample proficiency percentages. Edit data-level to update each rating. -->
+      <li><button type="button" class="skill" aria-expanded="false" aria-controls="skill-details"
+        data-level="90" data-description="I build responsive interfaces and connect them to server-side logic and databases.">Full Stack Web Development</button></li>
+      <li><button type="button" class="skill" aria-expanded="false" aria-controls="skill-details"
+        data-level="85" data-description="I connect applications through REST APIs and handle authentication, data validation, and errors.">REST APIs &amp; Integrations</button></li>
+      <li><button type="button" class="skill" aria-expanded="false" aria-controls="skill-details"
+        data-level="80" data-description="I turn product ideas into working prototypes to test user flows and refine features early.">Product Prototyping</button></li>
+    </ul>
+    <div id="skill-details" aria-hidden="true">
+      <div class="skill-content">
+        <p class="skill-description"></p>
+        <div class="rating" aria-hidden="true">Proficiency <span></span></div>
+        <div class="bar" role="meter" aria-label="Proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
+    </div>
+    <nav aria-label="Contact Gaurav Chhajer">
+      <a href="https://github.com/gaurav-chhajer" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub</a>
+      <a href="https://www.linkedin.com/in/gaurav-chhajer-64835a261/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a>
+      <a href="mailto:gchhajer259@gmail.com" aria-label="Email Gaurav Chhajer (opens your email app)">Email</a>
+      <button type="button" class="copy-email">Copy email</button>
+    </nav>
+  </section>
+</main>
+<div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+const skills = document.querySelectorAll('.skill');
+const details = document.getElementById('skill-details');
+const bar = details.querySelector('.bar');
+const content = details.querySelector('.skill-content');
+let activeSkill = null;
+
+function resizeDetails() {
+  details.style.height = activeSkill ? content.getBoundingClientRect().height + 'px' : '0px';
+}
+new ResizeObserver(resizeDetails).observe(content);
+
+function selectSkill(skill) {
+  activeSkill?.setAttribute('aria-expanded', 'false');
+  activeSkill = skill;
+  if (skill) {
+    const { description, level } = skill.dataset;
+    skill.setAttribute('aria-expanded', 'true');
+    details.querySelector('.skill-description').textContent = description;
+    details.querySelector('.rating span').textContent = level + '%';
+    bar.setAttribute('aria-label', skill.textContent + ' proficiency');
+    bar.setAttribute('aria-valuenow', level);
+    // Restart the visual fill while keeping the accessible meter stable.
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill';
+    fill.style.width = level + '%';
+    bar.replaceChildren(fill);
+  }
+  details.setAttribute('aria-hidden', String(!skill));
+  resizeDetails();
+}
+
+for (const skill of skills) {
+  skill.addEventListener('click', () => {
+    selectSkill(activeSkill === skill ? null : skill);
+  });
+}
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !activeSkill) return;
+  const opener = activeSkill;
+  selectSkill(null);
+  opener.focus();
+});
+
+const email = document.querySelector('a[href^="mailto:"]').getAttribute('href').slice(7);
+const toast = document.querySelector('.toast');
+let toastTimer;
+
+function copyWithSelection() {
+  const previousFocus = document.activeElement;
+  const input = document.createElement('textarea');
+  input.value = email;
+  input.readOnly = true;
+  input.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.append(input);
+  try {
+    input.focus({ preventScroll: true });
+    input.select();
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    input.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+document.querySelector('.copy-email').addEventListener('click', async () => {
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(email);
+    copied = true;
+  } catch {
+    copied = copyWithSelection();
+  }
+  clearTimeout(toastTimer);
+  toast.textContent = copied ? 'Email copied!' : 'Could not copy. Email: ' + email;
+  toast.classList.add('visible');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('visible');
+    Promise.allSettled(toast.getAnimations().map(animation => animation.finished)).then(() => {
+      if (!toast.classList.contains('visible')) toast.textContent = '';
+    });
+  }, copied ? 2000 : 5000);
+});
+
+const toggle = document.querySelector('.theme-toggle');
+function setTheme(dark) {
+  root.classList.toggle('dark', dark);
+  toggle.setAttribute('aria-pressed', String(dark));
+  toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+}
+function followSystem() { setTheme(systemTheme.matches); }
+if (manual) {
+  setTheme(root.classList.contains('dark'));
+} else {
+  systemTheme.addEventListener('change', followSystem);
+  followSystem();
+}
+toggle.addEventListener('click', () => {
+  document.querySelector('.landscape').classList.add('animate');
+  systemTheme.removeEventListener('change', followSystem);
+  const dark = !root.classList.contains('dark');
+  setTheme(dark);
+  try { localStorage.setItem('profile-theme', dark ? 'dark' : 'light'); } catch {}
+});
+</script>
+</body>
+</html>
